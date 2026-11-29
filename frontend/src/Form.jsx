@@ -44,7 +44,7 @@ function Form() {
 
                     {/* Hard coded options for the Organizer */}
                     <label htmlFor="organizer">Organizer</label>
-                    <select name="organizer" id="organizer" onChange={(e) => handleChanges(e)} required value={values.organizer}>
+                    <select name="organizer" className="form_select" id="organizer" onChange={(e) => handleChanges(e)} required value={values.organizer}>
                         <option value="" disabled selected hidden>Select an Organizer</option>
                         <option value="smith_publishing">Smith Publishing</option>
                         <option value="collegium_of_music">Collegium of Music</option>
@@ -77,15 +77,15 @@ function Form() {
 
                     {/* Hard coded options for the Location */}
                     <label htmlFor="location">Location</label>
-                    <select name="location" id="location" onChange={(e) => handleChanges(e)} required value={values.location}>
+                    <select name="location" className="form_select" id="location" onChange={(e) => handleChanges(e)} required value={values.location}>
                         <option value="" disabled selected hidden>Select a Location</option>
                         <option value="pridehall_theater">Pridehall Theater</option>
                         <option value="convergence_center_107">Room 107, Convergence Center</option>
                         <option value="innovatech_hall">Innovatech Lecture Hall</option>
                     </select>
 
-                    <button type="button" onClick={ResetFunc}>Reset</button>
-                    <button type="submit">Submit</button>
+                    <button type="button" className="form_button" onClick={ResetFunc}>Reset</button>
+                    <button type="submit" className="form_button">Submit</button>
                 </form> 
             </div>
         </div>

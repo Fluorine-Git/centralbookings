@@ -6,6 +6,6 @@ import Form from './Form.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <Form />
+    <App />
   </StrictMode>,
 )

@@ -21,6 +21,7 @@ body {
   border: none;
   padding: 25px;
   margin-bottom: 10px;
+  background: #303870;
 }
 
 button, select {
