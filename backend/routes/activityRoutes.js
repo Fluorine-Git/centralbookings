@@ -2,8 +2,8 @@ const express = require('express');
 const router = express.Router();
 const db = require('../config/db');
 
-function formatSixDigitId(id) {
-  return String(id).padStart(6, '0');
+function formatEightDigitId(id) {
+  return String(id).padStart(8, '0');
 }
 
 function parseExpectedParticipants(rawValue) {
@@ -35,7 +35,7 @@ router.get('/', async (req, res) => {
   try {
     const [rows] = await db.query(`
       SELECT
-        LPAD(a.activity_id, 6, '0') AS activity_id,
+        LPAD(a.activity_id, 8, '0') AS activity_id,
         o.organizer_name AS organizer,
         a.activity_title AS activity,
         l.location_name AS location,
@@ -109,7 +109,7 @@ router.post('/', async (req, res) => {
       [organizerId, title, description, expectedParticipants]
     );
 
-    const formattedId = formatSixDigitId(result.insertId);
+    const formattedId = formatEightDigitId(result.insertId);
     const activity = {
       activity_id: formattedId,
       organizer_id: organizerId,
@@ -124,6 +124,9 @@ router.post('/', async (req, res) => {
       activity
     });
   } catch (err) {
+    if (err.errno === 1452) {
+      return res.status(400).json({ error: 'Invalid organizer_id: organizer does not exist' });
+    }
     console.error('Error creating activity:', err.message);
     res.status(500).json({ error: 'Failed to create activity' });
   }
