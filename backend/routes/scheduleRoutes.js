@@ -48,11 +48,19 @@ router.post('/', async (req, res) => {
                  [numericActivityId, numericLocationId, schedule_date, start_time, end_time]
             );
 
+            const [rows] = await db.query(
+                `SELECT LPAD(?, 10, '0') AS formatted_schedule_id`,
+                [result.insertId]
+            );
+            const formattedScheduleId = rows[0]?.formatted_schedule_id ?? String(result.insertId);
+
             res.status(201).json({
                 message: 'Schedule created successfully!',
                 schedule_id: result.insertId,
+                formatted_schedule_id: formattedScheduleId,
                 schedule: {
                     schedule_id: result.insertId,
+                    formatted_schedule_id: formattedScheduleId,
                     activity_id: numericActivityId,
                     location_id: numericLocationId,
                     schedule_date,

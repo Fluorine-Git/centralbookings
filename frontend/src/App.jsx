@@ -214,7 +214,7 @@ function App({ onOpenForm }) {
             <div className='activity-title'>{a.title}</div>
             <div className='activity-setting'>
               {formatDate(a.date)} 
-              {a.start && a.end ? ` ({a.start}-{a.end})` : ''}
+              {a.start && a.end ? ` (${a.start}-${a.end})` : ''}
               <br/> {a.location}</div>
             <div className='activity-participants'>{a.participants}/{a.capacity} Participants</div>
           </button>

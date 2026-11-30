@@ -138,8 +138,13 @@ function Form() {
                 return;
             }
 
+            const formattedScheduleId =
+                scheduleData.formatted_schedule_id ??
+                scheduleData.schedule?.formatted_schedule_id ??
+                scheduleData.schedule_id;
+
             setStatusMessage(
-                `Activity (${activityData.activity_id}) and schedule (ID: ${scheduleData.schedule_id}) created successfully.`
+                `Activity (${activityData.activity_id}) and schedule (ID: ${formattedScheduleId}) created successfully.` // schedule
             );
             setValues(INITIAL_VALUES);
         } catch (err) {
