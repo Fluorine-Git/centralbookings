@@ -277,10 +277,10 @@ function Form() {
                         ))}
                     </select>
 
-                    <button type="button" onClick={ResetFunc} disabled={submitting}>
+                    <button type="button" className="form_button" onClick={ResetFunc} disabled={submitting}>
                         Reset
                     </button>
-                    <button type="submit" disabled={submitting || loadingOptions}>
+                    <button type="submit" className="form_button" disabled={submitting || loadingOptions}>
                         {submitting ? 'Submitting...' : 'Submit'}
                     </button>
                 </form> 

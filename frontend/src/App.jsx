@@ -139,19 +139,13 @@ function App({ onOpenForm }) {
       <header className='header'>
         <h1>Central Bookings</h1>
         <h1>Activity List</h1>
-        <button
-          type='button'
-          className='create-activity'
-          onClick={() => onOpenForm?.()}
-        >
-          Create Activity
-        </button>
       </header>      
 
       {/* filters */}
       <div className='sidebar'>
         <select 
           id='location-dropdown'
+          className="filter-button"
           value={location} 
           onChange={(l) => selectLocation(l.target.value)}
         >
@@ -165,6 +159,7 @@ function App({ onOpenForm }) {
 
         <select 
           id='organizer-dropdown'
+          className="filter-button"
           value={organizer} 
           onChange={(o) => selectOrganizer(o.target.value)}
         >
@@ -198,6 +193,13 @@ function App({ onOpenForm }) {
           onClick={() => selectAlphabetical(!alphabetical)}
         >
           Alphabetical
+        </button>
+        <button
+          type='button'
+          className='create-activity'
+          onClick={() => onOpenForm?.()}
+        >
+          Create Activity
         </button>
       </div>
 

@@ -125,7 +125,7 @@ button, select {
   background: #181c38;
 }
 
-.header h1, select, .filter-button, .filter-button:hover {
+.header h1, .filter-button, .filter-button:hover {
   color: #f4ede2
 }
 
