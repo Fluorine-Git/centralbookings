@@ -107,6 +107,16 @@ button, select {
   margin-left: auto; 
 }
 
+.activity-description {
+  font-size: small;
+  text-align: left;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #d3d8ec;
+  line-height: 1.4;
+}
+
 .header, .filter-button {
   background: #303870;
 }

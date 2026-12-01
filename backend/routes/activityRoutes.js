@@ -38,6 +38,7 @@ router.get('/', async (req, res) => {
         LPAD(a.activity_id, 8, '0') AS activity_id,
         o.organizer_name AS organizer,
         a.activity_title AS activity,
+        a.activity_description AS description,
         l.location_name AS location,
         s.schedule_date AS date,
         s.schedule_start_time AS start_time,

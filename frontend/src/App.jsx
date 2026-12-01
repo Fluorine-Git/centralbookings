@@ -26,6 +26,7 @@ function normalizeActivity(row, index) {
     return {
       id: row.activity_id ?? row.id ?? index,
       title: row.activity ?? row.title ?? 'Untitled Activity',
+      description: row.description ?? '',
       organizer: row.organizer ?? 'Unassigned',
       location: row.location ?? 'TBA',
       date: dateStr,
@@ -70,6 +71,7 @@ function App({ onOpenForm }) {
 
   const [location, selectLocation] = useState('all')
   const [organizer, selectOrganizer] = useState('all')
+  const [expandedId, setExpandedId] = useState(null)
   const [timeFilter, selectTimeFilter] = useState('all')
   const [alphabetical, selectAlphabetical] = useState(false)
 
@@ -209,13 +211,21 @@ function App({ onOpenForm }) {
 
         {!loading &&
           qualified.map((a) => (
-          <button type='button' className='activity-button' key={a.id}>
+          <button type='button' className='activity-button' key={a.id} 
+          onClick={() => setExpandedId(expandedId === a.id ? null : a.id)}>
             <div className='activity-organizer'><i>organized by {a.organizer}</i></div>
             <div className='activity-title'>{a.title}</div>
             <div className='activity-setting'>
               {formatDate(a.date)} 
               {a.start && a.end ? ` (${a.start}-${a.end})` : ''}
               <br/> {a.location}</div>
+
+            {expandedId === a.id && (
+              <div className='activity-description'>
+                {a.description || 'No description provided.'}
+              </div>
+            )}
+
             <div className='activity-participants'>{a.participants}/{a.capacity} Participants</div>
           </button>
         ))}
